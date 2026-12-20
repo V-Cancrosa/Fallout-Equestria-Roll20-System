@@ -1,0 +1,7 @@
+{
+  "html": "sheet.html",
+  "css": "sheet.css",
+  "authors": "V_Cancrosa",
+  "instructions": "Fallout: Equestria RPG (core rules v1.23) character sheet for Roll20. d100 roll-under: roll <= TN succeeds. TNs are shown for MFD 1 (normal); Sheet Workers auto-calculate attribute TNs, skill ranks and derived values.",
+  "legacy": false
+}

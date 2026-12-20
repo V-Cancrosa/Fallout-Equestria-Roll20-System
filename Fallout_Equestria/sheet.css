@@ -1,0 +1,22 @@
+.foe-sheet { font-family: 'Segoe UI', Arial, sans-serif; color: #222; }
+.foe-header { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.foe-header .foe-name { font-size: 1.3em; font-weight: bold; flex: 1 1 200px; }
+.foe-h { border-bottom: 2px solid #7a5195; color: #7a5195; margin: 14px 0 6px; }
+.foe-table { border-collapse: collapse; width: 100%; margin-bottom: 6px; }
+.foe-table th, .foe-table td { border: 1px solid #bbb; padding: 3px 6px; text-align: left; }
+.foe-table th { background: #efe6f5; }
+.foe-table input[type="number"] { width: 60px; }
+.foe-table input[readonly] { background: #f2f2f2; }
+.foe-attr-full { font-weight: normal; color: #666; font-size: 0.85em; }
+.foe-center { text-align: center; }
+.foe-roll-cell { text-align: center; }
+.foe-roll-cell button { cursor: pointer; }
+.foe-roll-cell button::before { content: "\1F3B2"; }
+.foe-hint { font-size: 0.85em; color: #666; margin: 4px 0 10px; }
+.foe-cols { display: flex; gap: 16px; flex-wrap: wrap; }
+.foe-col { flex: 1 1 300px; }
+.foe-notes { width: 100%; }
+.sheet-rolltemplate-foe .foe-roll { border: 1px solid #7a5195; padding: 8px; border-radius: 6px; }
+.sheet-rolltemplate-foe .foe-roll-name { font-weight: bold; color: #7a5195; }
+.sheet-rolltemplate-foe .foe-roll-result { font-size: 1.4em; font-weight: bold; }
+.sheet-rolltemplate-foe .foe-roll-hint { font-size: 0.8em; color: #666; }
