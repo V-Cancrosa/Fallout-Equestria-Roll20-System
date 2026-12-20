@@ -626,3 +626,17 @@ on('sheet:opened', update);
   "legacy": false
 }
 ```
+
+
+## Raport GPT — implementacja punktu 1 (2026-12-20)
+
+- Utworzono gałąź roboczą `work/pipbuck-grid-layout` na bazie `vibe/roll20-karta-4fa661`; gałąź bazowa nie została zmieniona.
+- Przebudowano wszystkie 6 tabel HTML na `div` z CSS Grid: S.P.E.C.I.A.L., Skills, Derived Values, Resources (2), Locations.
+- Zachowano wszystkie 194 wystąpienia nazw `attr_*` i 24 przyciski `roll_*`; nie zmieniano Sheet Workerów, wartości pól ani formuł rzutów.
+- CSS otrzymał selektory z prefiksem `sheet-` oraz wygląd terminala PipBuck inspirowany systemem Foundry: fosforowa zieleń, ciemne tło, typografia monospace, obramowania i stonowane podświetlenia.
+- Skills ma szerokość minimalną 690 px i przewijanie poziome, zamiast ściskania dziewięciu kolumn. Układ kolumn pomocniczych przechodzi w układ pionowy przy wąskim widoku.
+- Walidacja statyczna po zapisie: 0 znaczników `table`, 0 znaczników `tr/th/td`, 363 otwierające i 363 zamykające `div`; liczba nazw atrybutów i przycisków zgodna z wersją bazową.
+- **Ograniczenie testów:** to walidacja struktury i zachowania nazw, nie test w edytorze Roll20. Wygląd, sanitizacja klas CSS, działanie inputów i rolltemplate wymagają sprawdzenia w Custom Sheet Sandbox / grze testowej.
+- **Pozostaje do decyzji:** czy dla Skills dodać osobny widok kart na telefonie, czy pozostawić przewijany grid; obecna implementacja nie zmienia struktury danych.
+- Commity: HTML `c9438f28c58a4916dbcb877149f9018f9fe969c4`; CSS `9ce47805243124b25b99eb867411eeaec2ea32b6`.
+
