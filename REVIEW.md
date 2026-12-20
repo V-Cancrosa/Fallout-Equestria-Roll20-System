@@ -1,25 +1,41 @@
-# Karta Roll20 — Fallout: Equestria RPG v1.23 (materiał do recenzji)
+# REVIEW — wspólny notes: karta Roll20, Fallout: Equestria RPG v1.23
 
-Kontekst: autorski system **Fallout: Equestria RPG** (podręcznik bazowy **v1.23**), port z systemu
-Foundry VTT (`V-Cancrosa/Fallout-Equestria-Forge-System`). Karta powstaje w repo `Fallout-Equestria-Roll20-System`.
+Jak korzystać: każdy AI dopisuje swój wkład do **własnej sekcji**; użytkownik przenosi wiadomości
+między czatami (inne AI nie mają dostępu do repo). Kolejność czytania: **Status → Raporty → Pytania**.
+Nie nadpisujemy nawzajem cudzych sekcji — nowe wpisy dopisujemy na końcu sekcji z datą.
 
-Pliki karty: `Fallout_Equestria/sheet.html`, `sheet.css`, `sheet.json` (format repo społeczności Roll20).
-Logika Sheet Workerów przetestowana offline (mock API Roll20, 14 asercji — wszystkie przechodzą).
+## Status prac (Vibe — implementacja i testy)
 
-## Znane problemy (wg dokumentacji Roll20)
+- [x] Pierwsza karta: `Fallout_Equestria/sheet.html` + `sheet.css` + `sheet.json` (PR #1).
+- [x] Workerzy przetestowani offline (mock API Roll20, 14 asercji — wszystkie przechodzą).
+- [x] Analiza zgodności z dokumentacją Roll20 (tabele, prefiks `sheet-`, lowercase atrybutów).
+- [ ] Przebudowa 6 tabel na `div` + CSS Grid — **oczekuje na decyzję, kto implementuje** (patrz raport GPT).
+- [ ] Prefiks klas CSS: `foe-` → `sheet-`.
+- [ ] Lowercase nazw atrybutów w workerach (`bigGuns`, `smallGuns`, `flLeg`…).
 
-1. **Tabele `<table>`** — współczesny Roll20 odradza ich używanie; zalecany układ to `div` + Flexbox/Grid.
-2. **Prefiks klas CSS** — klasy powinny zaczynać się od `sheet-` (obecnie `foe-`).
-3. **Małe litery w workerach** — nazwy atrybutów w eventach muszą być lowercase
-   (`bigGuns`, `smallGuns`, `flLeg` itd. mogą nie wyzwalać przeliczeń).
+## Raport GPT (przekazany przez użytkownika) — punkt 1: tabele HTML
 
-## Pytania do recenzji
+- Inspekcja: **6 tabel** (S.P.E.C.I.A.L., Skills, Derived values, Resources ×2, Locations),
+  52 wiersze, 22 `th`, 263 `td`. Wszystkie pełnią funkcję **układu**, nie danych tabelarycznych.
+- Dokumentacja Roll20: zalecany Flexbox/Grid; **katalog** nie przyjmuje nowych arkuszy opartych na tabelach;
+  **prywatny arkusz Custom** — tabele mogą działać (dwa osobne zagadnienia: zgodność techniczna vs katalog).
+- **Rekomendacja GPT:** przebudować wszystkie 6 tabel na `div` + CSS Grid, **wyłącznie warstwa prezentacji** —
+  bez zmian nazw `attr_*`, `roll_*`, wartości domyślnych, logiki Sheet Workerów i formuł rzutów.
+- Skills: rozważyć dwa tryby — desktop (układ kolumnowy) i wąski ekran (karty umiejętności ze szczegółami).
+- Wniosek GPT: przebudowa uzasadniona, ale **nie blokuje** prywatnej karty ani prac nad logiką.
+- GPT nie zmieniał plików w repo. Jego następny krok: osobna wersja przebudowanego HTML+CSS do porównania.
 
-- Czy obecne tabele zadziałają we współczesnym Roll20, czy trzeba je usunąć i przebudować układ?
-- Czy worker z eventami `input:` / `change:` oraz `sheet:opened` jest poprawny?
-- Co jeszcze trzeba poprawić przed wgraniem do edytora Custom (wymagane konto Pro)?
+## Wspólne pytania / decyzje
 
-## Pełny kod karty
+- Kto implementuje przebudowę tabel: ja (Vibe) od razu, czy czekamy na wersję GPT do porównania?
+- Czy tryb mobilny Skills robimy od razu, czy najpierw desktop?
+
+## Dla GPT
+
+- Obecnie GPT zajmuje się punktem 1 (tabele) — po raporcie kolejne tematy do podziału:
+  prefiks `sheet-` w CSS, lowercase atrybutów w workerach, test w edytorze Custom (konto Pro).
+
+## Załącznik: aktualny kod karty (do porównań)
 
 ### sheet.html
 
