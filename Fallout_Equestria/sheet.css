@@ -1,22 +1,41 @@
-.foe-sheet { font-family: 'Segoe UI', Arial, sans-serif; color: #222; }
-.foe-header { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
-.foe-header .foe-name { font-size: 1.3em; font-weight: bold; flex: 1 1 200px; }
-.foe-h { border-bottom: 2px solid #7a5195; color: #7a5195; margin: 14px 0 6px; }
-.foe-table { border-collapse: collapse; width: 100%; margin-bottom: 6px; }
-.foe-table th, .foe-table td { border: 1px solid #bbb; padding: 3px 6px; text-align: left; }
-.foe-table th { background: #efe6f5; }
-.foe-table input[type="number"] { width: 60px; }
-.foe-table input[readonly] { background: #f2f2f2; }
-.foe-attr-full { font-weight: normal; color: #666; font-size: 0.85em; }
-.foe-center { text-align: center; }
-.foe-roll-cell { text-align: center; }
-.foe-roll-cell button { cursor: pointer; }
-.foe-roll-cell button::before { content: "\1F3B2"; }
-.foe-hint { font-size: 0.85em; color: #666; margin: 4px 0 10px; }
-.foe-cols { display: flex; gap: 16px; flex-wrap: wrap; }
-.foe-col { flex: 1 1 300px; }
-.foe-notes { width: 100%; }
-.sheet-rolltemplate-foe .foe-roll { border: 1px solid #7a5195; padding: 8px; border-radius: 6px; }
-.sheet-rolltemplate-foe .foe-roll-name { font-weight: bold; color: #7a5195; }
-.sheet-rolltemplate-foe .foe-roll-result { font-size: 1.4em; font-weight: bold; }
-.sheet-rolltemplate-foe .foe-roll-hint { font-size: 0.8em; color: #666; }
+/* PipBuck terminal theme — visual direction adapted from Fallout-Equestria-Forge-System */
+.sheet-foe-sheet{--pip:#4dff8a;--bright:#a7ffc4;--mid:#2bc45c;--dim:#1f8f45;--line:rgba(77,255,138,.3);color:var(--pip);background:#030805;padding:10px;font:12px/1.45 "IBM Plex Mono","Consolas",monospace;text-shadow:0 0 3px rgba(77,255,138,.2);box-sizing:border-box}
+.sheet-foe-sheet *,.sheet-foe-sheet *:before,.sheet-foe-sheet *:after{box-sizing:border-box}
+.sheet-foe-header{display:flex;gap:9px 14px;align-items:end;flex-wrap:wrap;margin:0 0 14px;padding:8px;border:1px solid var(--line);border-top:3px solid var(--pip);background:linear-gradient(110deg,rgba(77,255,138,.1),transparent 70%)}
+.sheet-foe-header label{display:flex;gap:6px;align-items:center;color:var(--mid);text-transform:uppercase;font-size:10px;letter-spacing:.06em}
+.sheet-foe-header .sheet-foe-name{flex:1 1 220px;min-width:180px;font-size:24px;text-transform:uppercase}
+.sheet-foe-h{margin:15px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--mid);color:var(--bright);font-size:21px;letter-spacing:.08em;text-transform:uppercase}
+.sheet-foe-h:before{content:"> ";color:var(--mid)}
+.sheet-foe-sheet input[type=text],.sheet-foe-sheet input[type=number],.sheet-foe-sheet select,.sheet-foe-sheet textarea{max-width:100%;color:var(--bright);background:rgba(77,255,138,.055);border:1px solid var(--line);border-radius:0;box-shadow:none;font:11px "IBM Plex Mono","Consolas",monospace}
+.sheet-foe-sheet input[type=number]{width:4.1em;min-width:3.2em;padding:2px;text-align:center}
+.sheet-foe-sheet input[readonly]{color:var(--mid);background:rgba(77,255,138,.025);border-style:dotted}
+.sheet-foe-sheet input:focus,.sheet-foe-sheet select:focus,.sheet-foe-sheet textarea:focus{outline:none;border-color:var(--pip);box-shadow:0 0 6px rgba(77,255,138,.35)}
+.sheet-foe-sheet input[type=checkbox]{accent-color:var(--pip);width:14px;height:14px}
+.sheet-foe-sheet button[type=roll]{min-width:26px;min-height:24px;padding:1px 5px;color:var(--pip);background:transparent;border:1px solid var(--dim);border-radius:0;box-shadow:none;cursor:pointer}
+.sheet-foe-sheet button[type=roll]:before{content:"⚄"}
+.sheet-foe-sheet button[type=roll]:hover{color:#031006;background:var(--pip);border-color:var(--bright)}
+.sheet-foe-grid{display:block;width:100%;margin:0 0 9px;border:1px solid var(--line);background:rgba(0,0,0,.18)}
+.sheet-foe-grid-head,.sheet-foe-grid-body{display:block}
+.sheet-foe-grid-row{display:grid;align-items:center;min-width:0;border-bottom:1px dotted rgba(77,255,138,.18)}
+.sheet-foe-grid-body .sheet-foe-grid-row:nth-child(odd){background:rgba(77,255,138,.035)}
+.sheet-foe-grid-cell{min-width:0;padding:3px 4px;overflow-wrap:anywhere;text-align:center}
+.sheet-foe-grid-heading{padding:4px 3px;color:var(--mid);border-bottom:1px solid var(--mid);font-size:14px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.sheet-foe-grid-special .sheet-foe-grid-row{grid-template-columns:minmax(100px,1.7fr) repeat(4,minmax(45px,.75fr)) 34px}
+.sheet-foe-grid-skills{overflow-x:auto}
+.sheet-foe-grid-skills .sheet-foe-grid-row{grid-template-columns:minmax(130px,1.8fr) minmax(42px,.65fr) 30px repeat(3,minmax(42px,.62fr)) minmax(42px,.62fr) minmax(52px,.72fr) 34px;min-width:690px}
+.sheet-foe-grid-derived .sheet-foe-grid-row{grid-template-columns:minmax(170px,1.5fr) minmax(75px,.7fr)}
+.sheet-foe-grid-resources .sheet-foe-grid-row{grid-template-columns:minmax(90px,1.3fr) repeat(2,minmax(65px,.8fr))}
+.sheet-foe-grid-currency .sheet-foe-grid-row{grid-template-columns:minmax(100px,1.3fr) minmax(75px,.8fr)}
+.sheet-foe-grid-locations .sheet-foe-grid-row{grid-template-columns:minmax(100px,1.5fr) repeat(3,minmax(60px,.8fr))}
+.sheet-foe-attr-name,.sheet-foe-skill-name,.sheet-foe-loc-name{text-align:left;font-weight:bold}
+.sheet-foe-attr-full{display:block;color:var(--dim);font-size:10px;font-weight:normal}
+.sheet-foe-center,.sheet-foe-roll-cell{text-align:center}
+.sheet-foe-hint{margin:5px 0 12px;color:var(--dim);font-size:10px;text-shadow:none}
+.sheet-foe-cols{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.sheet-foe-col{flex:1 1 300px;min-width:0}
+.sheet-foe-notes{width:100%;min-height:90px;padding:6px}
+.sheet-rolltemplate-foe .sheet-foe-roll{padding:8px 10px;color:#4dff8a;background:#030805;border:1px solid rgba(77,255,138,.45);font-family:"IBM Plex Mono","Consolas",monospace}
+.sheet-rolltemplate-foe .sheet-foe-roll-name{padding-bottom:4px;color:#a7ffc4;border-bottom:1px solid rgba(77,255,138,.3);font-size:20px;text-transform:uppercase}
+.sheet-rolltemplate-foe .sheet-foe-roll-result{font-size:1.4em;font-weight:bold}
+.sheet-rolltemplate-foe .sheet-foe-roll-hint{color:#1f8f45;font-size:10px}
+@media(max-width:700px){.sheet-foe-sheet{padding:6px}.sheet-foe-grid-special .sheet-foe-grid-row{grid-template-columns:minmax(85px,1.5fr) repeat(4,minmax(38px,.7fr)) 30px}.sheet-foe-cols{display:block}.sheet-foe-col{width:100%}}
