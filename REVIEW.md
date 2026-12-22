@@ -640,3 +640,28 @@ on('sheet:opened', update);
 - **Pozostaje do decyzji:** czy dla Skills dodać osobny widok kart na telefonie, czy pozostawić przewijany grid; obecna implementacja nie zmienia struktury danych.
 - Commity: HTML `c9438f28c58a4916dbcb877149f9018f9fe969c4`; CSS `9ce47805243124b25b99eb867411eeaec2ea32b6`.
 
+
+## Astra — etap 1, stabilizacja (2026-12-22)
+
+### Status i decyzje
+
+- Gałąź `astra/roll20-stabilization` wychodzi z `ce7e0a5` (PipBuck), który zawiera `99a1f44` (Vibe) i `c2096e0` (main, tylko README). Wersja Grid zachowała kontrolki i skrypt Vibe. Historyczny załącznik powyżej pozostaje bez zmian. Aktualny kod jest w `Fallout_Equestria/`.
+- Porównanie z Grid potwierdza zachowanie 194 nazw atrybutów, 24 definicji przycisków i szablonu foe. Nie zmieniamy kluczy bigGuns, smallGuns i kończyn ani makr. Zdarzenia change używają małych liter bez attr_. Odczyt obsługuje oryginalną i małą pisownię. Worker zapisuje tylko pola pochodne.
+- 25 checkboxów ma teraz jawne value="1". Tag rozpoznaje też starsze on i true. Skrypt nie przepisuje zapisanych flag. W grze sprawdzić, czy starsze zaznaczenia są widoczne w UI, szczególnie Crippled.
+- Domyślne wartości umiejętności przy atrybutach 5 i Luck 5 poprawiono z 5/30 na 14/39. Doprecyzowano kolejność premii, składnik inicjatywy i rolę rzutu Luck przy łagodzeniu krytycznej porażki.
+- Porównano Core I 1.23 (strony PDF 16, 18, 53–55, 63–64) z module/data.mjs systemu Foundry. Przykład kontrolny Unarmed przy END 6 i Luck 5 daje rangę 16 i TN 46, po Tag 31 i 61. Zakres obejmuje zwykłą postać i MFD 1. Wyjątki cech, efekty tymczasowe i pozostałe MFD wymagają osobnego etapu.
+- Dokumentacja [pól Roll20](https://help.roll20.net/hc/en-us/articles/360037773413-Intro-to-Sheet-Development) i [zdarzeń](https://wiki.roll20.net/Sheet_Worker_Scripts).
+
+### Wyniki i odtwarzanie
+
+Z katalogu głównego, Node 24 bez dodatkowych pakietów.
+
+```sh
+node --test tests/sheet.test.mjs
+node tools/preview.mjs
+node tests/preview.cjs
+```
+
+- Ten sam zestaw na Grid przed poprawkami zdał 2/11, po poprawkach 11/11. Można wskazać poprzedni plik przez SHEET. Testy obejmują zmianę atrybutów, wszystkie 17 tagów, progi, modyfikatory, zasoby i ponowne otwarcie. Mock jest synchroniczny. Wynik nie odpowiada liczbie niezależnych błędów.
+- Test podglądu na uproszczonym DOM przeszedł dla przykładowej postaci, zmiany tagu, ponownego przeliczenia, 24 lokalnych rzutów i wyczyszczenia wyniku. Plik preview.html otwiera się lokalnie, bez trwałego zapisu. Generator symuluje prefiks klas oraz obsługę rzutów, nie interpretuje makr Roll20.
+- Bez weryfikacji wizualnej i testu w grze. Lokalny Chromium był niedostępny, a zdalna przeglądarka nie połączyła się z serwerem podglądu. Do sprawdzenia na kopii postaci w Roll20 pozostają klasy CSS w trybie non-legacy, zapis i ponowne wczytanie starych checkboxów, zmiany kilku pól w krótkim odstępie, wygląd czatu i rzuty z makr. Sprawdzić też, czy wydane S.A.T.S. i karty Luck nie odnawiają się przy otwarciu.

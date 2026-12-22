@@ -68,7 +68,7 @@
       </div>
     </div>
   </div>
-  <p class="foe-hint">Attribute test: roll d100 &le; TN (base &times; 10). Luck is not used for tests &mdash; it drives skill base ranks and luck cards.</p>
+  <p class="foe-hint">Attribute test: roll d100 &le; TN (base &times; 10). Luck affects skill ranks and luck cards. Roll Luck when spending a card to downgrade a critical failure.</p>
 
   <h2 class="foe-h">Skills</h2>
   <div class="foe-table foe-skills foe-grid foe-grid-skills">
@@ -84,12 +84,12 @@
             <option value="int">INT</option>
             <option value="agi">AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_dig_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_dig_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_dig_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_dig_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_dig_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_dig_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_dig_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_dig_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_dig_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_dig" value="&{template:foe} {{name=Dig}} {{result=[[1d100]]}} {{tn=@{dig_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -102,12 +102,12 @@
             <option value="int">INT</option>
             <option value="agi">AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_melee_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_melee_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_melee_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_melee_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_melee_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_melee_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_melee_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_melee_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_melee_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_melee" value="&{template:foe} {{name=Melee}} {{result=[[1d100]]}} {{tn=@{melee_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -120,12 +120,12 @@
             <option value="int">INT</option>
             <option value="agi">AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_energy_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_energy_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_energy_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_energy_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_energy_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_energy_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_energy_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_energy_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_energy_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_energy" value="&{template:foe} {{name=Energy Weapons}} {{result=[[1d100]]}} {{tn=@{energy_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -138,12 +138,12 @@
             <option value="int">INT</option>
             <option value="agi">AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_explosives_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_explosives_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_explosives_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_explosives_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_explosives_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_explosives_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_explosives_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_explosives_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_explosives_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_explosives" value="&{template:foe} {{name=Explosives}} {{result=[[1d100]]}} {{tn=@{explosives_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -156,12 +156,12 @@
             <option value="int">INT</option>
             <option value="agi">AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_lockpick_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_lockpick_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_lockpick_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_lockpick_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_lockpick_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_lockpick_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_lockpick_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_lockpick_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_lockpick_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_lockpick" value="&{template:foe} {{name=Lockpicking}} {{result=[[1d100]]}} {{tn=@{lockpick_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -174,12 +174,12 @@
             <option value="int">INT</option>
             <option value="agi">AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_bigGuns_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_bigGuns_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_bigGuns_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_bigGuns_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_bigGuns_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_bigGuns_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_bigGuns_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_bigGuns_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_bigGuns_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_bigGuns" value="&{template:foe} {{name=Battle Saddles / Big Guns}} {{result=[[1d100]]}} {{tn=@{bigGuns_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -192,12 +192,12 @@
             <option value="int">INT</option>
             <option value="agi">AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_survival_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_survival_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_survival_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_survival_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_survival_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_survival_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_survival_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_survival_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_survival_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_survival" value="&{template:foe} {{name=Survival}} {{result=[[1d100]]}} {{tn=@{survival_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -210,12 +210,12 @@
             <option value="int">INT</option>
             <option value="agi">AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_unarmed_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_unarmed_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_unarmed_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_unarmed_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_unarmed_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_unarmed_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_unarmed_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_unarmed_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_unarmed_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_unarmed" value="&{template:foe} {{name=Unarmed}} {{result=[[1d100]]}} {{tn=@{unarmed_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -228,12 +228,12 @@
             <option value="int">INT</option>
             <option value="agi">AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_mercantile_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_mercantile_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_mercantile_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_mercantile_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_mercantile_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_mercantile_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_mercantile_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_mercantile_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_mercantile_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_mercantile" value="&{template:foe} {{name=Mercantile}} {{result=[[1d100]]}} {{tn=@{mercantile_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -246,12 +246,12 @@
             <option value="int">INT</option>
             <option value="agi">AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_speech_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_speech_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_speech_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_speech_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_speech_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_speech_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_speech_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_speech_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_speech_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_speech" value="&{template:foe} {{name=Speechcraft}} {{result=[[1d100]]}} {{tn=@{speech_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -264,12 +264,12 @@
             <option value="int" selected>INT</option>
             <option value="agi">AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_magic_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_magic_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_magic_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_magic_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_magic_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_magic_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_magic_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_magic_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_magic_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_magic" value="&{template:foe} {{name=Magic}} {{result=[[1d100]]}} {{tn=@{magic_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -282,12 +282,12 @@
             <option value="int" selected>INT</option>
             <option value="agi">AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_medicine_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_medicine_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_medicine_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_medicine_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_medicine_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_medicine_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_medicine_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_medicine_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_medicine_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_medicine" value="&{template:foe} {{name=Medicine}} {{result=[[1d100]]}} {{tn=@{medicine_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -300,12 +300,12 @@
             <option value="int" selected>INT</option>
             <option value="agi">AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_repair_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_repair_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_repair_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_repair_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_repair_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_repair_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_repair_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_repair_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_repair_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_repair" value="&{template:foe} {{name=Repair}} {{result=[[1d100]]}} {{tn=@{repair_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -318,12 +318,12 @@
             <option value="int" selected>INT</option>
             <option value="agi">AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_science_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_science_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_science_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_science_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_science_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_science_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_science_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_science_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_science_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_science" value="&{template:foe} {{name=Science}} {{result=[[1d100]]}} {{tn=@{science_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -336,12 +336,12 @@
             <option value="int">INT</option>
             <option value="agi" selected>AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_flight_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_flight_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_flight_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_flight_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_flight_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_flight_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_flight_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_flight_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_flight_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_flight" value="&{template:foe} {{name=Flight}} {{result=[[1d100]]}} {{tn=@{flight_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -354,12 +354,12 @@
             <option value="int">INT</option>
             <option value="agi" selected>AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_smallGuns_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_smallGuns_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_smallGuns_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_smallGuns_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_smallGuns_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_smallGuns_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_smallGuns_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_smallGuns_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_smallGuns_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_smallGuns" value="&{template:foe} {{name=Firearms / Small Guns}} {{result=[[1d100]]}} {{tn=@{smallGuns_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
       <div class="foe-grid-row">
@@ -372,17 +372,17 @@
             <option value="int">INT</option>
             <option value="agi" selected>AGI</option>
           </select></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_sneak_tag" title="Tagged skill: +15"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_sneak_tag" title="Tagged skill: +15"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_sneak_points" value="0" title="Points from level-ups"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_sneak_bonus" value="0" title="Race, traits, perks"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_sneak_mod" value="0" title="Permanent TN modifier"></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_sneak_rank" value="5" readonly></div>
-        <div class="foe-grid-cell"><input type="number" name="attr_sneak_tn" value="30" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_sneak_rank" value="14" readonly></div>
+        <div class="foe-grid-cell"><input type="number" name="attr_sneak_tn" value="39" readonly></div>
         <div class="foe-grid-cell foe-roll-cell"><button type="roll" name="roll_sneak" value="&{template:foe} {{name=Sneak}} {{result=[[1d100]]}} {{tn=@{sneak_tn}}}" title="Roll d100 vs TN"></button></div>
       </div>
     </div>
   </div>
-  <p class="foe-hint">Rank = max(5, 2&times;attr + &lfloor;luck/2&rfloor; + 2) + bonus + (tag &times; 15) + pts, capped at 100.
+  <p class="foe-hint">Base = max(5, 2&times;attr + &lfloor;luck/2&rfloor; + 2). Rank = max(5, base + bonus) + (tag &times; 15) + pts, capped at 100.
   TN = rank + &lfloor;attr TN/2&rfloor; + mod. Other MFD steps scale the attribute TN &mdash; adjust when rolling.</p>
 
   <div class="foe-cols">
@@ -395,7 +395,7 @@
           <div class="foe-grid-row"><div class="foe-grid-cell">Carry weight (lb)</div><div class="foe-grid-cell"><input type="number" name="attr_carry" value="150" readonly></div></div>
           <div class="foe-grid-row"><div class="foe-grid-cell">Movement (ft/action)</div><div class="foe-grid-cell"><input type="number" name="attr_speed" value="10" readonly></div></div>
           <div class="foe-grid-row"><div class="foe-grid-cell">Sneaking (ft/action)</div><div class="foe-grid-cell"><input type="number" name="attr_sneak" value="5" readonly></div></div>
-          <div class="foe-grid-row"><div class="foe-grid-cell">Initiative (d100 &plusmn; AGI/4)</div><div class="foe-grid-cell"><input type="number" name="attr_init_agi" value="12" readonly></div></div>
+          <div class="foe-grid-row"><div class="foe-grid-cell">Initiative (d100 &plusmn; AGI TN/4)</div><div class="foe-grid-cell"><input type="number" name="attr_init_agi" value="12" readonly></div></div>
           <div class="foe-grid-row"><div class="foe-grid-cell">Damage per wound</div><div class="foe-grid-cell"><input type="number" name="attr_dmg_per_wound" value="10" readonly></div></div>
           <div class="foe-grid-row"><div class="foe-grid-cell">Wound mod (Large +2 &hellip;)</div><div class="foe-grid-cell"><input type="number" name="attr_wound_bonus" value="0"></div></div>
           <div class="foe-grid-row"><div class="foe-grid-cell">Criticals</div><div class="foe-grid-cell">success 1&ndash;5 &middot; failure 96&ndash;100</div></div>
@@ -431,49 +431,49 @@
         <div class="foe-grid-cell foe-loc-name">Head</div>
         <div class="foe-grid-cell"><input type="number" name="attr_head_wounds" value="0" min="0" title="Wounds"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_head_dt" value="0" min="0" title="Damage Threshold"></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_head_crippled" title="Crippled"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_head_crippled" title="Crippled"></div>
       </div>
       <div class="foe-grid-row">
         <div class="foe-grid-cell foe-loc-name">Torso</div>
         <div class="foe-grid-cell"><input type="number" name="attr_torso_wounds" value="0" min="0" title="Wounds"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_torso_dt" value="0" min="0" title="Damage Threshold"></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_torso_crippled" title="Crippled"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_torso_crippled" title="Crippled"></div>
       </div>
       <div class="foe-grid-row">
         <div class="foe-grid-cell foe-loc-name">Left foreleg</div>
         <div class="foe-grid-cell"><input type="number" name="attr_flLeg_wounds" value="0" min="0" title="Wounds"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_flLeg_dt" value="0" min="0" title="Damage Threshold"></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_flLeg_crippled" title="Crippled"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_flLeg_crippled" title="Crippled"></div>
       </div>
       <div class="foe-grid-row">
         <div class="foe-grid-cell foe-loc-name">Right foreleg</div>
         <div class="foe-grid-cell"><input type="number" name="attr_frLeg_wounds" value="0" min="0" title="Wounds"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_frLeg_dt" value="0" min="0" title="Damage Threshold"></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_frLeg_crippled" title="Crippled"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_frLeg_crippled" title="Crippled"></div>
       </div>
       <div class="foe-grid-row">
         <div class="foe-grid-cell foe-loc-name">Left hindleg</div>
         <div class="foe-grid-cell"><input type="number" name="attr_rlLeg_wounds" value="0" min="0" title="Wounds"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_rlLeg_dt" value="0" min="0" title="Damage Threshold"></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_rlLeg_crippled" title="Crippled"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_rlLeg_crippled" title="Crippled"></div>
       </div>
       <div class="foe-grid-row">
         <div class="foe-grid-cell foe-loc-name">Right hindleg</div>
         <div class="foe-grid-cell"><input type="number" name="attr_rrLeg_wounds" value="0" min="0" title="Wounds"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_rrLeg_dt" value="0" min="0" title="Damage Threshold"></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_rrLeg_crippled" title="Crippled"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_rrLeg_crippled" title="Crippled"></div>
       </div>
       <div class="foe-grid-row">
         <div class="foe-grid-cell foe-loc-name">Wings</div>
         <div class="foe-grid-cell"><input type="number" name="attr_wings_wounds" value="0" min="0" title="Wounds"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_wings_dt" value="0" min="0" title="Damage Threshold"></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_wings_crippled" title="Crippled"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_wings_crippled" title="Crippled"></div>
       </div>
       <div class="foe-grid-row">
         <div class="foe-grid-cell foe-loc-name">Horn</div>
         <div class="foe-grid-cell"><input type="number" name="attr_horn_wounds" value="0" min="0" title="Wounds"></div>
         <div class="foe-grid-cell"><input type="number" name="attr_horn_dt" value="0" min="0" title="Damage Threshold"></div>
-        <div class="foe-grid-cell foe-center"><input type="checkbox" name="attr_horn_crippled" title="Crippled"></div>
+        <div class="foe-grid-cell foe-center"><input type="checkbox" value="1" name="attr_horn_crippled" title="Crippled"></div>
       </div>
     </div>
   </div>
@@ -507,7 +507,12 @@ const inputFields = ['level', 'race', 'wound_bonus']
   .concat(SKILLS.reduce((acc, s) => acc.concat([s[0] + '_attr', s[0] + '_tag', s[0] + '_points', s[0] + '_bonus', s[0] + '_mod']), []));
 
 function update() {
-  getAttrs(inputFields, attrs => {
+  getAttrs(inputFields, values => {
+    // Preserve the saved keys and macro names, including bigGuns and smallGuns.
+    const attrs = {};
+    inputFields.forEach(key => {
+      attrs[key] = values[key] === undefined ? values[key.toLowerCase()] : values[key];
+    });
     const out = {};
     const base = {};
     ATTRS.forEach(a => {
@@ -521,7 +526,7 @@ function update() {
       const attrKey = ATTRS.indexOf(attrs[k + '_attr']) !== -1 ? attrs[k + '_attr'] : s[1];
       const attrBase = base[attrKey];
       const skillBase = Math.max(5, 2 * attrBase + Math.floor(luck / 2) + 2);
-      const tagged = attrs[k + '_tag'] === true;
+      const tagged = /^(1|on|true)$/i.test(String(attrs[k + '_tag']));
       const rank = Math.min(100, Math.max(5, skillBase + num(attrs[k + '_bonus'])) + (tagged ? 15 : 0) + num(attrs[k + '_points']));
       out[k + '_rank'] = rank;
       out[k + '_tn'] = rank + Math.floor(attrBase * 10 / 2) + num(attrs[k + '_mod']);
@@ -538,9 +543,7 @@ function update() {
   });
 }
 
-inputFields.forEach(f => {
-  on('input:attr_' + f, update);
-  on('change:attr_' + f, update);
-});
+// Roll20 event names are lower case and omit the HTML attr_ prefix.
+on(inputFields.map(key => 'change:' + key.toLowerCase()).join(' '), update);
 on('sheet:opened', update);
 </script>
