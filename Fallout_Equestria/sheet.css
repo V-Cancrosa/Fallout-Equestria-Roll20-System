@@ -1,41 +1,125 @@
-/* PipBuck terminal theme — visual direction adapted from Fallout-Equestria-Forge-System */
-.sheet-foe-sheet{--pip:#4dff8a;--bright:#a7ffc4;--mid:#2bc45c;--dim:#1f8f45;--line:rgba(77,255,138,.3);color:var(--pip);background:#030805;padding:10px;font:12px/1.45 "IBM Plex Mono","Consolas",monospace;text-shadow:0 0 3px rgba(77,255,138,.2);box-sizing:border-box}
-.sheet-foe-sheet *,.sheet-foe-sheet *:before,.sheet-foe-sheet *:after{box-sizing:border-box}
-.sheet-foe-header{display:flex;gap:9px 14px;align-items:end;flex-wrap:wrap;margin:0 0 14px;padding:8px;border:1px solid var(--line);border-top:3px solid var(--pip);background:linear-gradient(110deg,rgba(77,255,138,.1),transparent 70%)}
-.sheet-foe-header label{display:flex;gap:6px;align-items:center;color:var(--mid);text-transform:uppercase;font-size:10px;letter-spacing:.06em}
-.sheet-foe-header .sheet-foe-name{flex:1 1 220px;min-width:180px;font-size:24px;text-transform:uppercase}
-.sheet-foe-h{margin:15px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--mid);color:var(--bright);font-size:21px;letter-spacing:.08em;text-transform:uppercase}
-.sheet-foe-h:before{content:"> ";color:var(--mid)}
-.sheet-foe-sheet input[type=text],.sheet-foe-sheet input[type=number],.sheet-foe-sheet select,.sheet-foe-sheet textarea{max-width:100%;color:var(--bright);background:rgba(77,255,138,.055);border:1px solid var(--line);border-radius:0;box-shadow:none;font:11px "IBM Plex Mono","Consolas",monospace}
-.sheet-foe-sheet input[type=number]{width:4.1em;min-width:3.2em;padding:2px;text-align:center}
-.sheet-foe-sheet input[readonly]{color:var(--mid);background:rgba(77,255,138,.025);border-style:dotted}
-.sheet-foe-sheet input:focus,.sheet-foe-sheet select:focus,.sheet-foe-sheet textarea:focus{outline:none;border-color:var(--pip);box-shadow:0 0 6px rgba(77,255,138,.35)}
-.sheet-foe-sheet input[type=checkbox]{accent-color:var(--pip);width:14px;height:14px}
-.sheet-foe-sheet button[type=roll]{min-width:26px;min-height:24px;padding:1px 5px;color:var(--pip);background:transparent;border:1px solid var(--dim);border-radius:0;box-shadow:none;cursor:pointer}
-.sheet-foe-sheet button[type=roll]:before{content:"⚄"}
-.sheet-foe-sheet button[type=roll]:hover{color:#031006;background:var(--pip);border-color:var(--bright)}
-.sheet-foe-grid{display:block;width:100%;margin:0 0 9px;border:1px solid var(--line);background:rgba(0,0,0,.18)}
-.sheet-foe-grid-head,.sheet-foe-grid-body{display:block}
-.sheet-foe-grid-row{display:grid;align-items:center;min-width:0;border-bottom:1px dotted rgba(77,255,138,.18)}
-.sheet-foe-grid-body .sheet-foe-grid-row:nth-child(odd){background:rgba(77,255,138,.035)}
-.sheet-foe-grid-cell{min-width:0;padding:3px 4px;overflow-wrap:anywhere;text-align:center}
-.sheet-foe-grid-heading{padding:4px 3px;color:var(--mid);border-bottom:1px solid var(--mid);font-size:14px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
-.sheet-foe-grid-special .sheet-foe-grid-row{grid-template-columns:minmax(100px,1.7fr) repeat(4,minmax(45px,.75fr)) 34px}
-.sheet-foe-grid-skills{overflow-x:auto}
-.sheet-foe-grid-skills .sheet-foe-grid-row{grid-template-columns:minmax(130px,1.8fr) minmax(42px,.65fr) 30px repeat(3,minmax(42px,.62fr)) minmax(42px,.62fr) minmax(52px,.72fr) 34px;min-width:690px}
-.sheet-foe-grid-derived .sheet-foe-grid-row{grid-template-columns:minmax(170px,1.5fr) minmax(75px,.7fr)}
-.sheet-foe-grid-resources .sheet-foe-grid-row{grid-template-columns:minmax(90px,1.3fr) repeat(2,minmax(65px,.8fr))}
-.sheet-foe-grid-currency .sheet-foe-grid-row{grid-template-columns:minmax(100px,1.3fr) minmax(75px,.8fr)}
-.sheet-foe-grid-locations .sheet-foe-grid-row{grid-template-columns:minmax(100px,1.5fr) repeat(3,minmax(60px,.8fr))}
-.sheet-foe-attr-name,.sheet-foe-skill-name,.sheet-foe-loc-name{text-align:left;font-weight:bold}
-.sheet-foe-attr-full{display:block;color:var(--dim);font-size:10px;font-weight:normal}
-.sheet-foe-center,.sheet-foe-roll-cell{text-align:center}
-.sheet-foe-hint{margin:5px 0 12px;color:var(--dim);font-size:10px;text-shadow:none}
-.sheet-foe-cols{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
-.sheet-foe-col{flex:1 1 300px;min-width:0}
-.sheet-foe-notes{width:100%;min-height:90px;padding:6px}
-.sheet-rolltemplate-foe .sheet-foe-roll{padding:8px 10px;color:#4dff8a;background:#030805;border:1px solid rgba(77,255,138,.45);font-family:"IBM Plex Mono","Consolas",monospace}
-.sheet-rolltemplate-foe .sheet-foe-roll-name{padding-bottom:4px;color:#a7ffc4;border-bottom:1px solid rgba(77,255,138,.3);font-size:20px;text-transform:uppercase}
-.sheet-rolltemplate-foe .sheet-foe-roll-result{font-size:1.4em;font-weight:bold}
-.sheet-rolltemplate-foe .sheet-foe-roll-hint{color:#1f8f45;font-size:10px}
-@media(max-width:700px){.sheet-foe-sheet{padding:6px}.sheet-foe-grid-special .sheet-foe-grid-row{grid-template-columns:minmax(85px,1.5fr) repeat(4,minmax(38px,.7fr)) 30px}.sheet-foe-cols{display:block}.sheet-foe-col{width:100%}}
+/* PipBuck · sheet classes are explicit so the offline view needs no rewrite. */
+.sheet-foe-sheet {
+  --pip:#67f29a; --bright:#c1ffd1; --dim:#91c9a2; --line:#28593d;
+  --screen:#05120d; --tile:#0c2319; --amber:#ffca71;
+  container-type:inline-size; color-scheme:dark; padding:14px;
+  color:var(--pip); background:radial-gradient(ellipse at 50% 0%,#102d20,transparent 58%),var(--screen);
+  font:14px/1.4 "IBM Plex Mono",Consolas,monospace;
+}
+.sheet-foe-sheet * {box-sizing:border-box;min-width:0}
+.sheet-foe-sheet label,.sheet-foe-gauge b,.sheet-foe-key,.sheet-foe-grid-heading {
+  display:block;margin:0;padding:0;width:auto;color:var(--dim);line-height:1.5;
+  font-family:inherit;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+}
+.sheet-foe-sheet input[type=text],.sheet-foe-sheet input[type=number],.sheet-foe-sheet textarea,.sheet-foe-sheet select {
+  display:block;width:100%;margin:0;padding:4px 5px;color:var(--bright);background:#05170f;
+  border:1px solid #37714d;border-radius:3px;box-shadow:none;font:500 15px/1.3 Consolas,monospace;height:33px;
+}
+.sheet-foe-sheet input[type=number] {appearance:textfield;text-align:center;padding:2px}
+.sheet-foe-sheet input::-webkit-inner-spin-button,.sheet-foe-sheet input::-webkit-outer-spin-button {appearance:none;margin:0}
+.sheet-foe-sheet input[type=number][readonly] {background:transparent;color:var(--pip);border-color:transparent;font-weight:bold}
+.sheet-foe-sheet input[type=checkbox] {width:18px;height:18px;margin:0;accent-color:var(--pip);cursor:pointer}
+.sheet-foe-sheet :focus-visible {outline:2px solid var(--amber);outline-offset:1px}
+.sheet-foe-sheet ::placeholder {color:#81a68e;opacity:1}
+.sheet-foe-mast,.sheet-foe-h {display:flex;align-items:center;gap:12px}
+.sheet-foe-mast {padding-bottom:10px;letter-spacing:.08em;text-transform:uppercase}
+.sheet-foe-mast strong {font:bold 23px/1.2 Consolas,monospace;letter-spacing:.08em;text-shadow:0 0 12px #63ff9944}
+.sheet-foe-mast span {font-size:12px;color:var(--dim)}
+.sheet-foe-mast b {margin-left:auto;white-space:nowrap;font-size:12px}
+.sheet-foe-header,.sheet-foe-pools,.sheet-foe-summary,.sheet-foe-derived,.sheet-foe-papers,.sheet-foe-body {display:grid;gap:10px}
+.sheet-foe-header {grid-template-columns:2fr 1.4fr minmax(52px,.45fr) minmax(74px,.7fr)}
+.sheet-foe-sheet input.sheet-foe-name {font-weight:bold;font-size:17px}
+.sheet-foe-pools {margin:12px 0;grid-template-columns:repeat(3,1fr) .65fr}
+.sheet-foe-gauge,.sheet-foe-limb,.sheet-foe-derived label {padding:9px 11px;background:var(--tile);border:1px solid var(--line);border-radius:4px}
+.sheet-foe-gauge>div:first-of-type {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;margin:4px 0 7px}
+.sheet-foe-rad label {color:var(--amber)}
+.sheet-foe-rad input[type=number] {margin-top:4px;color:var(--amber)}
+.sheet-foe-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sheet-foe-track {height:5px;background:#224633;position:relative}
+.sheet-foe-track span {display:block;background:var(--pip);height:100%;width:0}
+.sheet-foe-track::after {content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),var(--tile) calc(10% - 2px) 10%)}
+.sheet-foe-gauge input[value="1"] + .sheet-foe-track span {width:10%}
+.sheet-foe-gauge input[value="2"] + .sheet-foe-track span {width:20%}
+.sheet-foe-gauge input[value="3"] + .sheet-foe-track span {width:30%}
+.sheet-foe-gauge input[value="4"] + .sheet-foe-track span {width:40%}
+.sheet-foe-gauge input[value="5"] + .sheet-foe-track span {width:50%}
+.sheet-foe-gauge input[value="6"] + .sheet-foe-track span {width:60%}
+.sheet-foe-gauge input[value="7"] + .sheet-foe-track span {width:70%}
+.sheet-foe-gauge input[value="8"] + .sheet-foe-track span {width:80%}
+.sheet-foe-gauge input[value="9"] + .sheet-foe-track span {width:90%}
+.sheet-foe-gauge input[value="10"] + .sheet-foe-track span {width:100%}
+/* Native radio controls share grid cells with their visible captions. */
+.sheet-foe-console {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.sheet-foe-console .sheet-foe-switch,.sheet-foe-tab {grid-row:1;height:38px;cursor:pointer;margin:0}
+.sheet-foe-console input.sheet-foe-switch {position:relative;width:100%;opacity:0;z-index:1}
+.sheet-foe-t1 {grid-column:1}
+.sheet-foe-t2 {grid-column:2}
+.sheet-foe-t3 {grid-column:3}
+.sheet-foe-t4 {grid-column:4}
+.sheet-foe-t5 {grid-column:5}
+.sheet-foe-tab {display:grid;place-items:center;letter-spacing:.08em;font-weight:bold;border:1px solid var(--line);background:#0b2117}
+.sheet-foe-switch:hover + .sheet-foe-tab {border-color:var(--pip)}
+.sheet-foe-switch:checked + .sheet-foe-tab {background:var(--pip);color:#082114}
+.sheet-foe-switch:focus-visible + .sheet-foe-tab {outline:2px solid var(--amber)}
+.sheet-foe-pane {display:none;grid-column:1/-1}
+.sheet-foe-t1:checked ~ .sheet-foe-stat,.sheet-foe-t2:checked ~ .sheet-foe-skills,
+.sheet-foe-t3:checked ~ .sheet-foe-inv,.sheet-foe-t4:checked ~ .sheet-foe-data,
+.sheet-foe-t5:checked ~ .sheet-foe-log {display:block}
+.sheet-foe-sheet .sheet-foe-h {font:bold 17px/1.4 Consolas,monospace;color:var(--bright);letter-spacing:.09em;text-transform:uppercase;margin:16px 0 10px}
+.sheet-foe-h::after {content:"";flex:1;height:1px;background:var(--line)}
+.sheet-foe-grid-row {display:grid;align-items:center;gap:7px;padding:4px 6px;border-bottom:1px solid #1b3929;text-align:center}
+.sheet-foe-grid-special .sheet-foe-grid-row {grid-template-columns:2fr repeat(4,1fr) 44px}
+.sheet-foe-grid-skills .sheet-foe-grid-row {grid-template-columns:minmax(135px,2.4fr) minmax(60px,1fr) 40px repeat(5,minmax(48px,.9fr)) 44px}
+.sheet-foe-grid-head,.sheet-foe-grid-body .sheet-foe-grid-row:nth-child(even) {background:#0b2117}
+.sheet-foe-grid-body .sheet-foe-grid-row:hover {background:#163c29}
+.sheet-foe-grid-cell:first-child {text-align:left;font-weight:bold;overflow-wrap:anywhere}
+.sheet-foe-attr-full {color:var(--dim);font-size:12px;font-weight:normal}
+.sheet-foe-sheet .sheet-foe-key {display:none}
+.sheet-foe-sheet button[type=roll] {background:transparent;color:var(--pip);border:1px solid #498859;box-shadow:none;border-radius:4px;width:100%;height:32px;padding:0;margin:0;cursor:pointer;text-shadow:none}
+.sheet-foe-sheet button[type=roll]::before {content:"⚄";font:22px/1 system-ui}
+.sheet-foe-sheet button[type=roll]:hover {background:var(--pip);color:#062111}
+.sheet-foe-hint {font-size:12px;color:var(--dim);margin:10px 0}
+.sheet-foe-summary,.sheet-foe-derived {grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));margin-bottom:12px;text-align:center}
+.sheet-foe-summary label {border-bottom:1px solid var(--line)}
+.sheet-foe-body {grid-template-columns:repeat(auto-fit,minmax(min(206px,100%),1fr))}
+.sheet-foe-limb {display:grid;grid-template-columns:1fr .8fr 1.2fr;gap:6px;border-left:3px solid var(--pip);text-align:center}
+.sheet-foe-limb b {grid-column:1/-1;text-align:left;color:var(--bright)}
+.sheet-foe-limb input[type=checkbox] {display:block;margin:7px auto}
+.sheet-foe-limb:has(input:checked) {background:#302219;border-color:var(--amber)}
+.sheet-foe-limb:has(input:checked) b {color:var(--amber)}
+.sheet-foe-papers {grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.sheet-foe-sheet .sheet-foe-paper textarea {height:175px;margin:5px 0 12px;padding:10px;resize:vertical;line-height:1.55}
+.sheet-foe-log .sheet-foe-paper textarea {height:340px}
+@container (max-width:680px) {
+  .sheet-foe-grid-skills .sheet-foe-grid-head {display:none}
+  .sheet-foe-grid-skills .sheet-foe-grid-body {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:10px}
+  .sheet-foe-grid-skills .sheet-foe-grid-row {grid-template-columns:repeat(4,1fr);padding:10px;background:var(--tile);border:1px solid var(--line);border-radius:4px}
+  .sheet-foe-skill-name {grid-column:1/-1;color:var(--bright)}
+  .sheet-foe-grid-skills .sheet-foe-key {display:block;font-size:11px}
+  .sheet-foe-grid-skills .sheet-foe-center input {margin:7px auto}
+  .sheet-foe-grid-skills select {font-size:13px;padding:1px}
+  .sheet-foe-attr-full {display:block}
+  .sheet-foe-pools {grid-template-columns:repeat(2,1fr)}
+}
+@container (max-width:480px) {
+  .sheet-foe-header {grid-template-columns:1fr 1fr}
+  .sheet-foe-mast span,.sheet-foe-attr-full {display:none}
+  .sheet-foe-grid-special .sheet-foe-grid-row {grid-template-columns:1.2fr repeat(4,1fr) 32px;gap:3px;padding:4px 0}
+  .sheet-foe-grid-special .sheet-foe-grid-heading {font-size:10px;letter-spacing:0}
+  .sheet-foe-grid-special .sheet-foe-grid-heading:first-child {font-size:0}
+  .sheet-foe-grid-special .sheet-foe-grid-heading:first-child::before {content:"Attr";font-size:10px}
+  .sheet-foe-tab {font-size:12px;letter-spacing:0}
+  .sheet-foe-summary {grid-template-columns:repeat(3,1fr)}
+  .sheet-foe-summary label {font-size:11px}
+  .sheet-foe-gauge {padding:7px}
+}
+.sheet-rolltemplate-foe .sheet-foe-roll {padding:12px;background:#06170f;color:#83f5a9;font:14px/1.5 Consolas,monospace;border-left:3px solid #67f29a}
+.sheet-rolltemplate-foe .sheet-foe-roll-name {font-weight:bold;font-size:16px;color:#c1ffd1}
+.sheet-rolltemplate-foe .sheet-foe-roll-result,.sheet-rolltemplate-foe .sheet-foe-roll-tn {font-weight:bold;font-size:18px}
+.sheet-rolltemplate-foe .sheet-foe-roll-hint {font-size:12px;color:#abd4b3}
+/* Keep every column reachable when the host strips container queries. */
+.sheet-foe-grid-skills {overflow-x:auto}
+.sheet-foe-grid-skills .sheet-foe-grid-row {min-width:610px}
+@container (max-width:680px) {
+  .sheet-foe-grid-skills .sheet-foe-grid-row {min-width:0}
+}

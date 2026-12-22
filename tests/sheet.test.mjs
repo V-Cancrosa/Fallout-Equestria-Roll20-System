@@ -34,9 +34,12 @@ function sheet(saved={}, lower=false){
     events.get(event)({sourceAttribute:k.toLowerCase(),sourceType:'player'});
   }};
 }
-test('194 unique attributes, 24 named rolls with valid TN references',()=>{
-  assert.equal(fields.length,194);
-  assert.equal(Object.keys(defaults).length,194);
+test('194 legacy attributes, 24 named rolls with valid TN references',()=>{
+  const legacy=JSON.parse(readFileSync('tests/legacy-fields.json','utf8'));
+  assert.equal(legacy.length,194);
+  assert.deepEqual(Object.keys(defaults).filter(k=>!k.startsWith('foe_')).sort(),legacy);
+  assert.equal(fields.length,209);
+  assert.equal(Object.keys(defaults).length,205);
   const buttons=[...html.matchAll(/<button type="roll" name="roll_(\w+)"[^>]*?tn=@\{(\w+)\}/g)];
   assert.equal(new Set(buttons.map(b=>b[1])).size,24);
   for(const [,name,tn] of buttons){assert.equal(tn,name+'_tn');assert.ok(tn in defaults)}
@@ -93,4 +96,42 @@ test('reopening preserves all editable data, including spent resources and wound
   const {values,open}=sheet(saved);const before={...values};open();open();
   assert.deepEqual(values,before);
   for(const k of editable)assert.equal(values[k],({...defaults,...saved})[k],k);
+});
+test('five tabs with one default, matching panels and CSS selectors',()=>{
+  const css=readFileSync('Fallout_Equestria/sheet.css','utf8');
+  const tabs=fields.filter(([,k])=>k==='foe_view');
+  const names=['stat','skills','inv','data','log'];
+  assert.equal(tabs.length,names.length);
+  assert.deepEqual(tabs.filter(([tag])=>tag.includes('checked=')).map(([tag])=>tag.match(/value="(\w+)"/)[1]),['stat']);
+  names.forEach((name,i)=>{
+    const selector='sheet-foe-t'+(i+1);
+    assert.ok(tabs[i][0].includes(selector));
+    assert.ok(tabs[i][0].includes('value="'+name+'"'));
+    assert.ok(html.includes('class="sheet-foe-pane sheet-foe-'+name+'"'));
+    assert.ok(css.includes('.'+selector+':checked ~ .sheet-foe-'+name));
+  });
+  assert.equal(html.match(/class="sheet-foe-key"/g).length,17*8);
+});
+test('pool meters reflect current values, safely handle zero maxima and do not spend points',()=>{
+  const {values:v,change}=sheet({sats:'32',luck_cards:'3',strain:'9',strain_max:'0'});
+  assert.deepEqual([v.foe_sats_bar,v.foe_luck_cards_bar,v.foe_strain_bar],['4','6','0']);
+  change('strain_max',12);assert.equal(v.foe_strain_bar,'7');
+  change('agi',8);assert.equal(v.foe_sats_bar,'4');assert.equal(v.sats,'32');
+  change('sats',100);assert.equal(v.foe_sats_bar,'10');assert.equal(v.sats,'100');
+  change('luck_cards',0);assert.equal(v.foe_luck_cards_bar,'0');
+});
+test('eight locations, lower-case events and independent manual injury flags',()=>{
+  const {values:v,change}=sheet({},true);
+  const keys=['head','torso','flLeg','frLeg','rlLeg','rrLeg','horn','wings'];
+  for(const key of keys){change(key+'_wounds',2);change(key+'_crippled','on')}
+  assert.equal(v.foe_wounds,'16');assert.equal(v.foe_crippled,'8');
+  change('flLeg_crippled','0');assert.equal(v.foe_crippled,'7');assert.equal(v.foe_wounds,'16');
+});
+test('manual inventory, data, selected tab and original log survive recalculation',()=>{
+  const keys=['foe_weapons','foe_armor','foe_gear','foe_traits','foe_magic','notes'];
+  const saved=Object.fromEntries(keys.map(k=>[k,'Żółć <&> '+k]));
+  const {values:v,change,open}=sheet({...saved,foe_view:'inv'});
+  change('str',7);open();
+  for(const k of keys){assert.ok(editable.has(k));assert.equal(v[k],saved[k])}
+  assert.equal(v.foe_view,'inv');assert.equal(v.carry,'170');
 });

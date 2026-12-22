@@ -43,3 +43,10 @@ for(const btn of buttons){
 }
 ui['#clear'].onclick();assert.equal(ui.output.view,undefined);
 console.log('Preview simulated DOM: sample, input, reopen, 24 roll handlers and clear OK');
+assert.equal(field('foe_wounds').value,2);
+assert.equal(field('foe_crippled').value,1);
+assert.equal(field('foe_sats_bar').value,4);
+assert.equal(field('foe_strain_bar').value,1);
+assert.equal(field('foe_luck_cards_bar').value,6);
+assert.equal(layout.trim(),fs.readFileSync('Fallout_Equestria/sheet.html','utf8').split('<rolltemplate')[0].trim());
+console.log('Stage 2: original layout, three gauges and injury summary OK');

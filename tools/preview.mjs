@@ -3,9 +3,6 @@ const read = ext => readFileSync('Fallout_Equestria/sheet.'+ext,'utf8');
 const [layout,rest]=read('html').split('<rolltemplate');
 const worker=rest.match(/<script type="text\/worker">([\s\S]*?)<\/script>/)[1];
 const template=rest.split('</rolltemplate>')[0].split('>').slice(1).join('>');
-// Emulate the class prefix used by the target sheet. No sandbox or chat connection.
-const prefix = html => html.replace(/class="([^"]+)"/g,(_,names)=>
-  'class="'+names.split(/\s+/).map(n=>n.startsWith('sheet-')?n:'sheet-'+n).join(' ')+'"');
 writeFileSync(process.argv[2]||'preview.html',`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FoE RPG · PipBuck · MFD 1</title>
@@ -22,11 +19,12 @@ output .sheet-foe-roll{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 output .sheet-foe-roll-hint{flex-basis:100%}
 ${read('css')}
 </style>
-<header><div><strong>Fallout: Equestria · PipBuck</strong><small>Offline · MFD 1 · Local rolls only · Changes last until reload</small></div>
-<nav><button id="sample">Load example</button><button id="reopen">Reopen sheet</button><button id="clear">Clear roll</button></nav></header>
-<main>${prefix(layout)}</main>
+<header><div><strong>PipBuck · Stage 2</strong><small>Offline · MFD 1 · Local rolls · Reload clears edits</small></div>
+<nav><button id="sample">Apply sample stats</button><button id="reopen">Recalculate</button><button id="clear">Clear roll</button></nav></header>
+<div id="warning" role="alert" hidden></div>
+<main>${layout}</main>
 <output class="sheet-rolltemplate-foe" aria-live="polite"></output>
-<template>${prefix(template)}</template>
+<template>${template}</template>
 <script>
 const fields=Object.fromEntries([...document.querySelectorAll('[name^="attr_"]')].map(e=>[e.name.slice(5),e]));
 const handlers=new Map();
@@ -47,8 +45,9 @@ const output=document.querySelector('output');
 document.querySelector('#clear').onclick=()=>output.replaceChildren();
 document.querySelector('#reopen').onclick=openSheet;
 document.querySelector('#sample').onclick=()=>{
-  setAttrs({character_name:'Copper Leaf',race:'Unicorn',end:6,agi:7,int:8,luck:5,sats:32,level:3});
+  setAttrs({character_name:'Copper Leaf',race:'Unicorn',end:6,agi:7,int:8,luck:5,sats:32,level:3,flLeg_wounds:2,strain:3,strain_max:16,luck_cards:3,caps:72});
   fields.unarmed_tag.checked=true;
+  fields.flLeg_crippled.checked=true;
   openSheet();
 };
 for(const button of document.querySelectorAll('button[type=roll]')){
@@ -63,4 +62,23 @@ for(const button of document.querySelectorAll('button[type=roll]')){
   };
 }
 openSheet();
+// On a real browser, verify the checked radio exposes exactly its own panel.
+// Restore the initially selected view before paint and leave all character data alone.
+if (typeof getComputedStyle === 'function') {
+  const tabs=[...document.querySelectorAll('.sheet-foe-switch')];
+  const panes=[...document.querySelectorAll('.sheet-foe-pane')];
+  const initial=tabs.find(t=>t.checked) || tabs[0];
+  const failures=[];
+  for(const tab of tabs){
+    tab.checked=true;
+    const visible=panes.filter(p=>getComputedStyle(p).display!=='none');
+    if(visible.length!==1 || !visible[0].classList.contains('sheet-foe-'+tab.value)) failures.push(tab.value);
+  }
+  initial.checked=true;
+  if(failures.length){
+    const warning=document.querySelector('#warning');
+    warning.hidden=false;
+    warning.textContent='Tab display check failed: '+failures.join(', ');
+  }
+}
 </script></html>`);

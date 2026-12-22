@@ -665,3 +665,20 @@ node tests/preview.cjs
 - Ten sam zestaw na Grid przed poprawkami zdał 2/11, po poprawkach 11/11. Można wskazać poprzedni plik przez SHEET. Testy obejmują zmianę atrybutów, wszystkie 17 tagów, progi, modyfikatory, zasoby i ponowne otwarcie. Mock jest synchroniczny. Wynik nie odpowiada liczbie niezależnych błędów.
 - Test podglądu na uproszczonym DOM przeszedł dla przykładowej postaci, zmiany tagu, ponownego przeliczenia, 24 lokalnych rzutów i wyczyszczenia wyniku. Plik preview.html otwiera się lokalnie, bez trwałego zapisu. Generator symuluje prefiks klas oraz obsługę rzutów, nie interpretuje makr Roll20.
 - Bez weryfikacji wizualnej i testu w grze. Lokalny Chromium był niedostępny, a zdalna przeglądarka nie połączyła się z serwerem podglądu. Do sprawdzenia na kopii postaci w Roll20 pozostają klasy CSS w trybie non-legacy, zapis i ponowne wczytanie starych checkboxów, zmiany kilku pól w krótkim odstępie, wygląd czatu i rzuty z makr. Sprawdzić też, czy wydane S.A.T.S. i karty Luck nie odnawiają się przy otwarciu.
+
+## Astra — etap 2, interfejs PipBuck (2026-12-22)
+
+Bazą jest f483e56d. Zmiany dotyczą tylko gałęzi astra/roll20-stabilization.
+
+- Wspólny nagłówek zawiera dane postaci, S.A.T.S., karty Luck, Strain i Rads. Trzy paski pokazują pełne dziesiąte części puli. Przy zerowym maksimum pasek jest pusty. Wartości liczbowe pozostają bez zmian, także powyżej maksimum.
+- STAT zawiera S.P.E.C.I.A.L. i osiem paneli lokacji z sumą ran oraz liczbą ręcznie oznaczonych okaleczeń. Kolor bursztynowy wskazuje zaznaczoną lokację. Automatyczne orzekanie okaleczeń zostaje na etap walki.
+- SKILLS przechodzi z kolumn do kart przy szerokości kontenera do 680 px. Przy braku obsługi zapytań kontenerowych można przewijać siatkę. INV i DATA mają ręczne wpisy sprzętu, cech, magii i lotu przed wdrożeniem pełnej mechaniki. LOG używa istniejącego pola notes.
+- Nawigacja używa jednej grupy radio i CSS. Nazwy klas mają jawny prefiks sheet-. Generator offline korzysta z tego samego HTML i CSS, bez przepisywania klas. Podgląd nie komunikuje się z Roll20 i nie utrwala danych po przeładowaniu.
+- Zachowano wszystkie 194 dotychczasowe klucze atrybutów i 24 definicje rzutów. Dodano 11 kluczy foe_* (widok, pięć pól tekstowych i pięć wartości obliczanych). Bez migracji danych i zmian reguł MFD 1.
+
+### Testy
+
+- `node --test tests/sheet.test.mjs` — 15/15. Lista pól z etapu 1 jest w tests/legacy-fields.json. Dodatkowe przypadki obejmują powiązanie zakładek z CSS, zasoby, osiem lokacji i zachowanie wpisów.
+- `node tools/preview.mjs && node tests/preview.cjs` — test na symulowanym DOM przeszedł, w tym 24 rzuty, wskaźniki i zgodność HTML.
+- Kontrola porównawcza parsowanego HTML z etapem 1 potwierdziła zgodność typów, wartości, limitów i flag readonly oryginalnych pól.
+- Weryfikacja wizualna i test Roll20 pozostają otwarte. W podglądzie rzeczywista przeglądarka po otwarciu sprawdza widoczność pięciu paneli i zgłasza niezgodność. W Roll20 osobno przetestować przełączanie zakładek, zmianę rozmiaru okna, wartość ukrytych pól pasków, rzut na czat i ponowne otwarcie kopii istniejącej postaci.
